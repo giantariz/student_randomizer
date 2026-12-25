@@ -1,5 +1,5 @@
 import { appData, session, setSimpleUniqueMode, setFairMode } from './state.js';
-import { loadPersistedData, saveData, restoreOrInitSession, clearSrData } from './data.js';
+import { loadPersistedData, saveData, restoreOrInitSession, clearSrData, clearSessionStorage } from './data.js';
 import { initTheme } from './theme.js';
 import { renderAll, registerStudentHandlers } from './render.js';
 import { toggleAbsent, deleteStudent, initStudentEvents } from './students.js';
@@ -102,7 +102,8 @@ document.addEventListener('authchange', async e => {
 
   } else if (mode === 'guest') {
     hideAuthScreen();
-    // guest: in-memory only, don't load localStorage (saveData guard handles writes)
+    // guest: in-memory only, don't load localStorage (saveData/saveSession guards handle writes)
+    clearSessionStorage(); // ίχνη επισκέπτη από παλιότερη έκδοση
     appData.classes        = [];
     appData.sessionHistory = [];
     appData.currentClassId = null;

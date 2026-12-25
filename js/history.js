@@ -2,6 +2,7 @@ import { appData, escHtml } from './state.js';
 import { toast } from './toast.js';
 import { showModal } from './modal.js';
 import { saveData } from './data.js';
+import { syncDeleteSessionHistory } from './syncFirestore.js';
 
 export function initHistoryEvents() {
   const showHistoryBtn = document.getElementById('btn-show-history');
@@ -49,12 +50,15 @@ export function initHistoryEvents() {
       </div>
     `, (modal, close) => {
       modal.querySelector('[data-action=cancel]').onclick = close;
-      modal.querySelector('#log-container').addEventListener('click', e => {
-        const id = e.target.dataset.deleteLog;
-        if (!id) return;
+      modal.querySelector('#log-container').addEventListener('click', async e => {
+        const btn = e.target;
+        const id = btn.dataset.deleteLog;
+        if (!id || btn.disabled) return;
+        btn.disabled = true;
+        if (!await syncDeleteSessionHistory(id)) { btn.disabled = false; return; }
         appData.sessionHistory = appData.sessionHistory.filter(en => en.id !== id);
         saveData();
-        e.target.closest('.log-entry').remove();
+        btn.closest('.log-entry').remove();
         toast('Καταχώρηση διαγράφηκε', 'info');
       });
     });

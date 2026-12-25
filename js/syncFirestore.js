@@ -115,6 +115,18 @@ export async function syncDeleteClass(classId) {
 
 // ── Session history sync ─────────────────────────────────────────────────────
 
+// Επιστρέφει false αν η καταχώρηση έμεινε στο cloud, ώστε να μη φανεί ως διαγραμμένη.
+export async function syncDeleteSessionHistory(historyId) {
+  if (!syncEnabled() || !historyId) return true;
+  try {
+    await deleteDoc(_historyRef(historyId));
+    return true;
+  } catch (err) {
+    toast('Σφάλμα διαγραφής ιστορικού: ' + err.message, 'error');
+    return false;
+  }
+}
+
 export async function syncUpsertSessionHistory(entry) {
   if (!syncEnabled() || !entry) return;
   try {

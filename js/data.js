@@ -31,6 +31,7 @@ export function clearSrData() {
 }
 
 export function loadSession() {
+  if (getAuthMode() === 'guest') return null;
   try {
     const raw = localStorage.getItem('sr_session');
     if (raw) return JSON.parse(raw);
@@ -39,6 +40,8 @@ export function loadSession() {
 }
 
 export function saveSession() {
+  // Guest mode: ούτε το session (ids μαθητών, ώρες) γράφεται στον browser
+  if (getAuthMode() === 'guest') return;
   localStorage.setItem('sr_session', JSON.stringify(session));
 }
 
@@ -60,6 +63,8 @@ export function initSessionForClass(classId) {
 }
 
 export function restoreOrInitSession(classId) {
+  // Guest: το session ζει μόνο στη μνήμη, άρα κρατάμε αυτό που ήδη τρέχει για την ίδια τάξη
+  if (getAuthMode() === 'guest' && session.classId === classId) return;
   const saved = loadSession();
   if (saved && saved.classId === classId) {
     Object.assign(session, saved);
