@@ -1,5 +1,24 @@
 # 🎲 Student Randomizer
 
+## Σκοπός
+
+Επιλογή μαθητών με Simple/Advanced mode και προαιρετική cloud αποθήκευση τάξεων και ιστορικού σε Firebase. Τεχνολογία: Στατική web εφαρμογή (HTML/CSS/JS). Τρέχον τοπικό αντίγραφο: `GitHub-Documentation/student_randomizer` (έκδοση `7717220`, κατάσταση μητρώου: active). Δεν καλύπτει αυτόματες αλλαγές σε παραγωγή ή εξωτερικές υπηρεσίες χωρίς ρητή έγκριση.
+
+## Γρήγορη εκκίνηση
+
+1. Επιβεβαίωσε ότι βρίσκεσαι στον σωστό φάκελο (`GitHub-Documentation/student_randomizer`).
+2. Πρώτη ασφαλής ενέργεια ανάγνωσης: Για γρήγορη κλήρωση χρησιμοποίησε Simple Mode. Για τμήματα και διαχείριση λίστας άνοιξε Advanced Mode. Έλεγξε τους συμμετέχοντες πριν από κάθε επιλογή.
+3. Διακοπή: κλείσε το παράθυρο ή την τοπική διεργασία χωρίς αποθήκευση ή αποστολή αλλαγών.
+
+## Χάρτης
+
+- [Οδηγίες για AI](AGENTS.md)
+- [Ιστορικό αλλαγών](CHANGELOG.md)
+- [Οδηγός χρήσης](docs/human/USER_GUIDE.md)
+- [Εγκατάσταση](docs/human/INSTALLATION.md)
+- [Διάγνωση](docs/human/TROUBLESHOOTING.md)
+- [Ανάκτηση](docs/human/RECOVERY.md)
+
 Εφαρμογή τυχαίας επιλογής μαθητή/ριας για χρήση στην τάξη. Διαθέτει δύο κύριες λειτουργίες: **Simple Mode** για άμεση χρήση χωρίς καμία ρύθμιση και **Advanced Mode** για πλήρη διαχείριση τάξης με αποθήκευση, στατιστικά και cloud sync.
 
 ---
@@ -322,7 +341,7 @@ service cloud.firestore {
 
 ```javascript
 const firebaseConfig = {
-  apiKey:            '...',
+  apiKey:            '<FIREBASE_API_KEY>',
   authDomain:        '...',
   projectId:         '...',
   storageBucket:     '...',
